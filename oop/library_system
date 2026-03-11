@@ -1,0 +1,45 @@
+class Book:
+
+    def __init__(self, title, author, copies):
+        self.__title = title
+        self.__author = author
+        self.__available_copies = copies
+
+    def borrow_book(self):
+        if self.__available_copies > 0:
+            self.__available_copies -= 1
+            print(f"You borrowed '{self.__title}'")
+        else:
+            print(f"'{self.__title}' is not available")
+
+    def return_book(self):
+        self.__available_copies += 1
+        print(f"You returned '{self.__title}'")
+
+    def display_book_info(self):
+        print(f"Title: {self.__title}")
+        print(f"Author: {self.__author}")
+        print(f"Available Copies: {self.__available_copies}")
+        print("-------------------")
+
+
+# Create books
+book1 = Book("Python Basics", "John Smith", 3)
+book2 = Book("Data Structures", "Jane Doe", 2)
+book3 = Book("AI Fundamentals", "Alan Turing", 1)
+
+# Display books
+book1.display_book_info()
+book2.display_book_info()
+book3.display_book_info()
+
+# Simulate borrowing
+book1.borrow_book()
+book3.borrow_book()
+
+# Return book
+book3.return_book()
+
+# Display again
+book1.display_book_info()
+book3.display_book_info()
